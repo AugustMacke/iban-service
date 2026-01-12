@@ -38,16 +38,16 @@ public class BasicDataGenerator {
                 String[] columns = line.split(";");
                 if (columns.length < 3)
                     continue; // skip invalid lines
-                String identificationCodeRaw = columns[0].trim();
-                String identificationCode = identificationCodeRaw.substring(1, identificationCodeRaw.length() - 1);
+                String bankCodeRaw = columns[0].trim();
+                String bankCode = bankCodeRaw.substring(1, bankCodeRaw.length() - 1);
                 String nameRaw = columns[2].trim();
                 String name = nameRaw.substring(1, nameRaw.length() - 1);
                 Bank bank = Bank.builder()
                     .id(UUID.randomUUID())
-                    .identificationCode(identificationCode)
+                    .bankCode(bankCode)
                     .name(name)
                     .build();
-                log.debug("Saving bank: {} - {}", identificationCode, name);
+                log.debug("Saving bank: {} - {}", bankCode, name);
                 bankRepository.save(bank);
             }
         } catch (IOException e) {

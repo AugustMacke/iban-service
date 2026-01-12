@@ -106,7 +106,7 @@ public class IbanValidationService {
         Bank bank = null;
         String bankCode = extractBankCode(sanitizedInput, country);
         if (StringUtils.hasText(bankCode)) {
-            Optional<Bank> bankOpt = bankPersistence.findByIdentificationCode(bankCode);
+            Optional<Bank> bankOpt = bankPersistence.findByBankCode(bankCode);
             if (bankOpt.isPresent()) {
                 bank = bankOpt.get();
                 log.debug("Found bank '{}' for bank code '{}'", bank.getName(), bankCode);

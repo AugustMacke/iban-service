@@ -7,5 +7,5 @@ import java.util.Set;
 import java.util.UUID;
 
 public interface BankRepository extends JpaRepository<Bank, UUID> {
-    Set<Bank> findByIdentificationCode(String identificationCode);
+    Set<Bank> findByBankCode(String identificationCode);
 }

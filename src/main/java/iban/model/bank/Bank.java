@@ -22,7 +22,7 @@ public class Bank {
     @Id
     private UUID id;
     private String name;
-    private String identificationCode;
+    private String bankCode;
 
     @ManyToOne
     private Country country;

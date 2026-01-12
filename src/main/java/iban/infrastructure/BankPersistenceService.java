@@ -1,13 +1,14 @@
 package iban.infrastructure;
 
-import lombok.AllArgsConstructor;
-import iban.model.bank.Bank;
-import iban.model.persistence.BankPersistence;
-import org.springframework.stereotype.Service;
-
 import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
+import java.util.UUID;
+
+import iban.model.bank.Bank;
+import iban.model.persistence.BankPersistence;
+import lombok.AllArgsConstructor;
+import org.springframework.stereotype.Service;
 
 @AllArgsConstructor
 @Service
@@ -26,7 +27,12 @@ public class BankPersistenceService implements BankPersistence {
     }
 
     @Override
-    public Optional<Bank> findByIdentificationCode(String identificationCode) {
-        return bankRepository.findByIdentificationCode(identificationCode).stream().findAny();
+    public Optional<Bank> findByBankCode(String bankCode) {
+        return bankRepository.findByBankCode(bankCode).stream().findAny();
+    }
+
+    @Override
+    public Optional<Bank> findById(UUID id) {
+        return bankRepository.findById(id);
     }
 }
