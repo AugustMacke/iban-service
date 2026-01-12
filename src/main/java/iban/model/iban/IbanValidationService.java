@@ -120,9 +120,9 @@ public class IbanValidationService {
     }
 
     private String extractBankCode(String sanitizedInput, Country country) {
-        String ibanFormat = country.getIbanFormat();
-        int bankCodeStart = ibanFormat.indexOf(BANK_IDENTIFIER) - 1;
-        int bankCodeEnd = ibanFormat.lastIndexOf(BANK_IDENTIFIER) -1;
+        String ibanFormat = country.getIbanFormat().replaceAll("\\s+", "");
+        int bankCodeStart = ibanFormat.indexOf(BANK_IDENTIFIER);
+        int bankCodeEnd = ibanFormat.lastIndexOf(BANK_IDENTIFIER) + 1;
         if (sanitizedInput.length() < bankCodeEnd) {
             return null;
         }
