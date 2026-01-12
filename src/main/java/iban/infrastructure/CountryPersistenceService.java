@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
+import java.util.UUID;
 
 @AllArgsConstructor
 @Service
@@ -27,6 +28,11 @@ public class CountryPersistenceService implements CountryPersistence {
 
     @Override
     public Optional<Country> findByCode(String identificationCode) {
-        return Optional.ofNullable(countryRepository.findByCode(identificationCode));
+        return countryRepository.findByCode(identificationCode);
+    }
+
+    @Override
+    public Optional<Country> findById(UUID id) {
+        return countryRepository.findById(id);
     }
 }

@@ -1,10 +1,12 @@
 package iban.infrastructure;
 
+import java.util.Optional;
+import java.util.UUID;
+
 import iban.model.country.Country;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import java.util.UUID;
-
 public interface CountryRepository extends JpaRepository<Country, UUID> {
-    Country findByCode(String identificationCode);
+
+    Optional<Country> findByCode(String identificationCode);
 }

@@ -1,38 +1,44 @@
 package iban.model.country;
 
-import lombok.AllArgsConstructor;
-import iban.model.persistence.CountryPersistence;
-import org.springframework.stereotype.Service;
-import org.springframework.util.StringUtils;
-
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+
+import iban.model.persistence.CountryPersistence;
+import lombok.AllArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 
 @AllArgsConstructor
 @Service
 public class CountryService {
+
     private final CountryPersistence persistence;
 
-    public CountryCreationResult create(String name, String code) {
+    public CountryCreationResult create(String name, String countryCode, String ibanFormat, int ibanLength) {
         if (!StringUtils.hasText(name)) {
-            return CountryCreationResult.INVALID_NAME;
+            return CountryCreationResult.builder().failure(CountryCreationFailure.INVALID_NAME).build();
         }
-
-        if (!StringUtils.hasText(code)) {
-            return CountryCreationResult.INVALID_CODE;
+        if (!StringUtils.hasText(countryCode)) {
+            return CountryCreationResult.builder().failure(CountryCreationFailure.INVALID_CODE).build();
         }
-        // TODO: Check country code
-
-        if (persistence.findByCode(code).isPresent()) {
-            return CountryCreationResult.ALREADY_EXISTS;
+        String formattedCode = countryCode.trim().toUpperCase();
+        if (persistence.findByCode(formattedCode).isPresent()) {
+            return CountryCreationResult.builder().failure(CountryCreationFailure.ALREADY_EXISTS).build();
         }
         Country country = Country.builder()
-                .id(UUID.randomUUID())
-                .name(name)
-                .code(code)
-                .build();
+            .id(UUID.randomUUID())
+            .name(name)
+            .code(formattedCode)
+            .ibanFormat(ibanFormat)
+            .ibanLength(ibanLength)
+            .build();
         persistence.save(country);
-        return CountryCreationResult.SUCCESS;
+        return CountryCreationResult.builder().country(country).build();
+    }
+
+    public Optional<Country> findById(UUID id) {
+        return persistence.findById(id);
     }
 
     public Set<Country> findAll() {
